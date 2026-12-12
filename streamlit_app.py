@@ -34,7 +34,7 @@ st.markdown(
       #MainMenu, footer, header { visibility: hidden; }
       .block-container { padding: 0; max-width: 100%; }
       [data-testid="stAppViewContainer"] { background: #fff; }
-      iframe { display: block; }
+      iframe { display: block; border: 0; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -42,6 +42,6 @@ st.markdown(
 
 st.iframe(
     build_component_html(),
-    height=5000,
+    height="content",
     alt="Urban Company home-services application",
 )

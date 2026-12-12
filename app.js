@@ -60,11 +60,24 @@ function appendAiMessage(role, text) {
 
 function getAiRecommendation(query) {
   const text = query.toLowerCase();
+  if (text.includes("upcoming") || text.includes("next booking") || text.includes("how often") || text.includes("frequently")) {
+    return {
+      intro: "I found your next useful booking from your 90-day history and usual service rhythm.",
+      title: "Upcoming: Women's haircut + eyebrow threading",
+      detail: "Recommended within the next 7 days · saved address and UPI are ready",
+      why: "Your last haircut was 32 days ago. Your usual 30-day grooming cycle is due, and eyebrow threading is frequently added with it.",
+      frequency: "Every 30 days · 3 bookings in the last 90 days",
+      action: "Book this upcoming service",
+      serviceId: 1
+    };
+  }
   if (text.includes("pro") || text.includes("professional") || text.includes("available")) {
     return {
       intro: "Riya S. is unavailable this weekend, but three customer-rated alternatives are available nearby.",
       title: "Aisha M. · Salon · 4.8 ★",
       detail: "Available Sat 11:00 AM or Sun 4:30 PM · 1,240+ completed jobs",
+      why: "Riya S. is unavailable this weekend, so a highly rated nearby alternative keeps your usual grooming cycle on track.",
+      frequency: "Your usual salon rhythm is every 30 days",
       action: "View available professionals",
       target: "alternatives"
     };
@@ -74,6 +87,8 @@ function getAiRecommendation(query) {
       intro: "You usually book a women's haircut every 30 days. Your preferred professional is Riya S.",
       title: "Women's haircut + eyebrow threading",
       detail: "Your usual 32-day cycle is due · Riya's weekend slots are unavailable",
+      why: "A haircut is useful now because it has been 32 days since your last visit, while your usual cycle is 30 days.",
+      frequency: "Every 30 days · eyebrow threading is added 3 of 3 times",
       action: "Repeat with an alternative",
       serviceId: 1
     };
@@ -83,6 +98,8 @@ function getAiRecommendation(query) {
       intro: "Your AC was last serviced 86 days ago, which is close to the preventive 75–90 day window.",
       title: "AC service before peak heat",
       detail: "Suggested now to reduce the chance of a breakdown · Arjun K. is next free Friday",
+      why: "The AC was last serviced 86 days ago, close to the 75–90 day preventive window before peak heat.",
+      frequency: "Every 75–90 days · preventive seasonal maintenance",
       action: "Add AC service",
       serviceId: 3
     };
@@ -92,6 +109,8 @@ function getAiRecommendation(query) {
       intro: "Your bathroom deep clean was 76 days ago. This is a useful time for a maintenance reset.",
       title: "Bathroom deep cleaning",
       detail: "A practical companion service for a clean, guest-ready home",
+      why: "Your last bathroom deep clean was 76 days ago, around the normal maintenance point for buildup and hygiene.",
+      frequency: "Every 75–90 days · routine deep-clean cycle",
       action: "Add bathroom cleaning",
       serviceId: 6
     };
@@ -101,6 +120,8 @@ function getAiRecommendation(query) {
       intro: "Your usual salon service has convenient weekend previews based on your 30-day cycle.",
       title: "Saturday 10:30 AM or 4:00 PM",
       detail: "Choose from the weekend slot previews shown on your home screen",
+      why: "A weekend slot avoids moving your usual 30-day grooming routine and removes the need to browse dates.",
+      frequency: "Every 30 days · weekend preference",
       action: "View weekend slots",
       target: "weekend"
     };
@@ -109,6 +130,8 @@ function getAiRecommendation(query) {
     intro: "I checked your 90-day history. Your next most useful booking is a familiar service, with a companion need based on your routine.",
     title: "Women's haircut + eyebrow threading",
     detail: "Your usual grooming cycle is due in 32 days · saved address and UPI are ready",
+    why: "You are approaching your usual 30-day grooming cycle, so booking now keeps the routine consistent.",
+    frequency: "Every 30 days · 3 salon bookings in the last 90 days",
     action: "Repeat your usual booking",
     serviceId: 1
   };
@@ -134,12 +157,27 @@ function respondToAi(query) {
     name.textContent = recommendation.title;
     const description = document.createElement("span");
     description.textContent = recommendation.detail;
+    const insights = document.createElement("div");
+    insights.className = "ai-insight";
+    const whyRow = document.createElement("div");
+    const whyLabel = document.createElement("small");
+    whyLabel.textContent = "Why now";
+    const whyText = document.createElement("p");
+    whyText.textContent = recommendation.why;
+    whyRow.append(whyLabel, whyText);
+    const frequencyRow = document.createElement("div");
+    const frequencyLabel = document.createElement("small");
+    frequencyLabel.textContent = "Frequency";
+    const frequencyText = document.createElement("p");
+    frequencyText.textContent = recommendation.frequency;
+    frequencyRow.append(frequencyLabel, frequencyText);
+    insights.append(whyRow, frequencyRow);
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = recommendation.action;
     if (recommendation.serviceId) button.dataset.aiService = String(recommendation.serviceId);
     if (recommendation.target) button.dataset.aiTarget = recommendation.target;
-    card.append(name, description, button);
+    card.append(name, description, insights, button);
     message.appendChild(card);
   }, 550);
 }
@@ -150,7 +188,7 @@ function setAiChat(open) {
   if (open) {
     aiChatInput.focus();
     if (!aiChatMessages.children.length) {
-      appendAiMessage("bot", "Hi! I'm Urban AI. I use your 90-day service history, usual routines and availability to recommend what to book next.");
+      appendAiMessage("bot", "Hi! I'm Urban AI. I recommend upcoming bookings by explaining why they are needed and how frequently they should be booked.");
       appendAiMessage("bot", "Your haircut cycle is due soon, and your bathroom deep clean is also around its usual maintenance window.");
     }
   }
