@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Home services, beauty, repairs and cleaning at your doorstep." />
+    <title>Urban Company — Home services at your doorstep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Urban Company home">
+        <span class="brand-mark">U</span>
+        <span>Urban Company</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why us</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div class="header-actions">
+        <button class="location-button" type="button" id="locationButton">
+          <span class="location-icon">⌖</span>
+          <span id="locationLabel">Mumbai</span>
+          <span>⌄</span>
+        </button>
+        <button class="cart-button" type="button" id="cartButton" aria-label="Open cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Trusted experts. Right at your door.</p>
+          <h1>Home services,<br /><span>made effortless.</span></h1>
+          <p class="hero-subtitle">Book reliable professionals for beauty, cleaning, repairs and more — in just a few taps.</p>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="serviceSearch" type="search" placeholder="Search for a service" aria-label="Search for a service" />
+            <button type="button" id="searchButton">Search</button>
+          </div>
+          <div class="popular-searches">
+            <span>Popular:</span>
+            <button type="button" data-search="Salon">Salon</button>
+            <button type="button" data-search="AC Repair">AC repair</button>
+            <button type="button" data-search="Cleaning">Cleaning</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-shell">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=85" alt="Professional home cleaner at work" />
+          </div>
+          <div class="floating-card rating-card">
+            <span class="rating-star">★</span>
+            <div><strong>4.8</strong><small>2 lakh+ reviews</small></div>
+          </div>
+          <div class="floating-card professionals-card">
+            <div class="avatar-stack">
+              <img src="https://i.pravatar.cc/80?img=47" alt="" />
+              <img src="https://i.pravatar.cc/80?img=12" alt="" />
+              <img src="https://i.pravatar.cc/80?img=32" alt="" />
+            </div>
+            <div><strong>15,000+</strong><small>verified professionals</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section repeat-section" id="frequently-booked">
+        <div class="section-heading repeat-heading">
+          <div>
+            <p class="eyebrow">Personalized for you · booked within 90 days</p>
+            <h2>Frequently booked services</h2>
+            <p class="section-lede">Rebook a familiar service, choose your preferred professional, and keep your usual details ready.</p>
+          </div>
+          <span class="cohort-pill">Your 90-day service history</span>
+        </div>
+
+        <div class="repeat-layout">
+          <article class="repeat-card" id="repeatLastCard">
+            <div class="repeat-card-top">
+              <div>
+                <span class="repeat-label">Repeat last booking</span>
+                <h3>Women's haircut + blowdry</h3>
+                <p>Last booked 32 days ago · Your usual visit</p>
+              </div>
+              <span class="repeat-time">2 taps to book</span>
+            </div>
+            <div class="repeat-details">
+              <div><span>Professional</span><strong>Riya S. · 4.9 ★</strong></div>
+              <div><span>Address</span><strong>Home · Bandra West</strong></div>
+              <div><span>Payment</span><strong>UPI · ending 4821</strong></div>
+              <div><span>Usual add-ons</span><strong>Eyebrow threading</strong></div>
+            </div>
+            <div class="smart-addons">
+              <div>
+                <span class="addon-kicker">Smart add-on</span>
+                <strong>Eyebrow threading</strong>
+                <small>Booked with your haircut 3 times</small>
+              </div>
+              <span>₹199</span>
+              <button type="button" id="toggleAddon" aria-pressed="false">Add</button>
+            </div>
+            <button class="repeat-primary" type="button" id="repeatBookingButton">Repeat last booking · ₹948</button>
+          </article>
+
+          <aside class="weekend-card">
+            <div class="weekend-icon">◷</div>
+            <p class="eyebrow">Book for this weekend</p>
+            <h3>Your usual haircut is available</h3>
+            <p>Open slots with Riya S., based on your typical 30-day cycle.</p>
+            <div class="slot-list" id="slotList">
+              <button type="button" data-slot="Sat, 10:30 AM">Sat<br><strong>10:30 AM</strong></button>
+              <button type="button" data-slot="Sat, 4:00 PM">Sat<br><strong>4:00 PM</strong></button>
+              <button type="button" data-slot="Sun, 11:00 AM">Sun<br><strong>11:00 AM</strong></button>
+            </div>
+            <button class="weekend-button" type="button" id="weekendButton">Choose a weekend slot</button>
+          </aside>
+        </div>
+
+        <div class="previously-booked">
+          <div class="subsection-heading">
+            <div><p class="eyebrow">Your service history</p><h3>Previously booked services</h3></div>
+            <p>Rebook any earlier service — not only your last one.</p>
+          </div>
+          <div class="history-grid" id="historyGrid"></div>
+        </div>
+
+        <div class="my-pros">
+          <div class="subsection-heading">
+            <div><p class="eyebrow">Preferred professional continuity</p><h3>My Pros</h3></div>
+            <p>Professionals you rated 4.5+ stars, with next-free slots in your area.</p>
+          </div>
+          <div class="pro-grid" id="proGrid"></div>
+          <div class="alternatives-panel" id="alternativesPanel">
+            <div class="alternatives-heading">
+              <div>
+                <span class="fallback-label">My Pro unavailable?</span>
+                <h3>Highly rated alternatives near you</h3>
+                <p>Customer-rated above 4 stars, with convenient slots ready to book.</p>
+              </div>
+              <span class="availability-badge">Live availability</span>
+            </div>
+            <div class="alternative-grid" id="alternativeGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section lifecycle-section" id="lifecycle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Useful timing, no discounts</p>
+            <h2>Know when it may be time again.</h2>
+          </div>
+          <p class="section-lede">Gentle reminders based on your history, usage cycles and seasonal needs.</p>
+        </div>
+        <div class="lifecycle-grid">
+          <article class="lifecycle-card seasonal">
+            <span class="lifecycle-icon">☀</span>
+            <div><span class="status-label">Seasonal reminder</span><h3>AC service before peak heat</h3><p>Your AC was last serviced 86 days ago. A checkup now can prevent breakdowns in the coming heat.</p></div>
+            <button type="button" data-reminder="AC service">View AC service</button>
+          </article>
+          <article class="lifecycle-card milestone">
+            <span class="lifecycle-icon">↻</span>
+            <div><span class="status-label">Service-history milestone</span><h3>Bathroom deep clean is due</h3><p>Your last deep clean was 76 days ago — around the time homes usually need a fresh reset.</p></div>
+            <button type="button" data-reminder="Bathroom deep clean">View deep clean</button>
+          </article>
+          <article class="lifecycle-card companion">
+            <span class="lifecycle-icon">＋</span>
+            <div><span class="status-label">Companion need</span><h3>Finish the home reset in one visit</h3><p>After a salon visit, a bathroom clean can save you a separate trip later. This is suggested around your routine.</p></div>
+            <button type="button" data-reminder="Bathroom cleaning">Add companion service</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section recovery-section" id="recovery">
+        <div class="recovery-copy">
+          <p class="eyebrow">Post-service care</p>
+          <h2>A better visit starts before the professional arrives.</h2>
+          <p>Clear preparation notes reduce surprises. If a visit is rated below 4 stars, priority recovery is triggered immediately.</p>
+          <div class="recovery-actions">
+            <button type="button" id="prepTipsButton">See prep checklist</button>
+            <button type="button" id="recoveryButton">Report a low rating</button>
+          </div>
+        </div>
+        <div class="prep-card" id="prepCard">
+          <h3>Before your professional arrives</h3>
+          <ul>
+            <li><span>✓</span><div><strong>Clear the work area</strong><small>Keep 2–3 feet of space around the service zone.</small></div></li>
+            <li><span>✓</span><div><strong>Keep supplies accessible</strong><small>Any required tools or products should be easy to reach.</small></div></li>
+            <li><span>✓</span><div><strong>Plan for the arrival window</strong><small>Most visits begin within the selected 60-minute slot.</small></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section services-section" id="services">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore our services</p>
+            <h2>What do you need help with?</h2>
+          </div>
+          <div class="category-pills" id="categoryPills">
+            <button class="active" type="button" data-category="all">All</button>
+            <button type="button" data-category="beauty">Beauty</button>
+            <button type="button" data-category="home">Home care</button>
+            <button type="button" data-category="repairs">Repairs</button>
+          </div>
+        </div>
+        <div class="service-grid" id="serviceGrid"></div>
+        <p class="no-results" id="noResults" hidden>No services found. Try another search.</p>
+      </section>
+
+      <section class="section value-section" id="why-us">
+        <div class="value-copy">
+          <p class="eyebrow">The Urban Company promise</p>
+          <h2>Quality you can trust,<br />every single time.</h2>
+          <p>Every professional is carefully vetted, trained and monitored — because your home deserves nothing less.</p>
+          <a href="#services" class="text-link">Explore all services <span>→</span></a>
+        </div>
+        <div class="value-grid">
+          <article>
+            <span class="value-icon">✓</span>
+            <h3>Verified experts</h3>
+            <p>Background checked and skill tested professionals.</p>
+          </article>
+          <article>
+            <span class="value-icon">◷</span>
+            <h3>On-time service</h3>
+            <p>Convenient slots and timely arrivals, every time.</p>
+          </article>
+          <article>
+            <span class="value-icon">◇</span>
+            <h3>Transparent pricing</h3>
+            <p>Clear estimates with no hidden charges.</p>
+          </article>
+          <article>
+            <span class="value-icon">↻</span>
+            <h3>Service guarantee</h3>
+            <p>We make it right if something isn't perfect.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section testimonial-section" id="reviews">
+        <div class="testimonial-main">
+          <p class="eyebrow">Loved by homes everywhere</p>
+          <blockquote>“The professional arrived right on time and did an excellent job. Booking was simple and the price was exactly as shown.”</blockquote>
+          <div class="reviewer">
+            <img src="https://i.pravatar.cc/80?img=49" alt="Portrait of Priya S." />
+            <div><strong>Priya S.</strong><small>Booked salon at home · Mumbai</small></div>
+          </div>
+        </div>
+        <div class="review-stats">
+          <strong>4.8/5</strong>
+          <div class="stars">★★★★★</div>
+          <p>Average rating across 2 lakh+ reviews</p>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div>
+          <p class="eyebrow">Your home deserves the best</p>
+          <h2>Ready to make life easier?</h2>
+          <p>Choose a service and book a trusted professional in minutes.</p>
+        </div>
+        <a href="#services" class="cta-button">Book a service <span>→</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#"><span class="brand-mark">U</span><span>Urban Company</span></a>
+      <p>Quality home services, thoughtfully delivered.</p>
+      <div class="footer-links"><a href="#">About</a><a href="#">Help</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <small>© 2026 Urban Company. A demo web application.</small>
+    </footer>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Your cart" aria-hidden="true">
+      <div class="drawer-header">
+        <div><p class="eyebrow">Your selection</p><h2>Cart</h2></div>
+        <button type="button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <span>＋</span>
+        <h3>Your cart is empty</h3>
+        <p>Add a service to get started.</p>
+      </div>
+      <div class="cart-summary" id="cartSummary" hidden>
+        <div><span>Estimated total</span><strong id="cartTotal">₹0</strong></div>
+        <button type="button" id="checkoutButton">Proceed to book</button>
+      </div>
+    </aside>
+
+    <div class="modal-overlay" id="modalOverlay" hidden>
+      <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+        <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+        <p class="eyebrow">Almost there</p>
+        <h2 id="bookingTitle">Book your service</h2>
+        <p>Tell us when you'd like the professional to visit.</p>
+        <form id="bookingForm">
+          <label>Full name<input required name="name" autocomplete="name" /></label>
+          <label>Phone number<input required name="phone" type="tel" autocomplete="tel" /></label>
+          <label>Preferred date<input required name="date" type="date" /></label>
+          <label>Address<textarea required name="address" rows="3" autocomplete="street-address"></textarea></label>
+          <button type="submit">Confirm booking</button>
+        </form>
+      </section>
+    </div>
+
+    <button class="ai-chat-launcher" id="aiChatLauncher" type="button" aria-label="Open AI service recommendations" aria-expanded="false">
+      <span class="ai-spark">✦</span>
+      <span>Ask Urban AI</span>
+      <span class="ai-status-dot"></span>
+    </button>
+
+    <section class="ai-chat-panel" id="aiChatPanel" aria-label="Urban AI service recommendation assistant" hidden>
+      <header class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span class="ai-avatar">✦</span>
+          <div><strong>Urban AI</strong><small>Personalized service assistant</small></div>
+        </div>
+        <button type="button" id="aiChatClose" aria-label="Close AI assistant">×</button>
+      </header>
+      <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite"></div>
+      <div class="ai-quick-prompts" id="aiQuickPrompts">
+        <button type="button" data-prompt="What should I book next?">What should I book next?</button>
+        <button type="button" data-prompt="My usual haircut">My usual haircut</button>
+        <button type="button" data-prompt="Home care due">Home care due</button>
+        <button type="button" data-prompt="Find me an available pro">Find me an available pro</button>
+      </div>
+      <form class="ai-chat-form" id="aiChatForm">
+        <input id="aiChatInput" type="text" placeholder="Ask about a service..." autocomplete="off" aria-label="Ask Urban AI" />
+        <button type="submit" aria-label="Send message">↑</button>
+      </form>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
