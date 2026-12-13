@@ -34,7 +34,15 @@ st.markdown(
       #MainMenu, footer, header { visibility: hidden; }
       .block-container { padding: 0; max-width: 100%; }
       [data-testid="stAppViewContainer"] { background: #fff; }
-      iframe { display: block; border: 0; }
+      html, body, .stApp, [data-testid="stAppViewContainer"] {
+        height: 100vh !important;
+        overflow: hidden !important;
+      }
+      .block-container {
+        height: 100vh !important;
+        overflow: hidden !important;
+      }
+      iframe { display: block; border: 0; height: 100vh !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -42,6 +50,6 @@ st.markdown(
 
 st.iframe(
     build_component_html(),
-    height="content",
+    height="stretch",
     alt="Urban Company home-services application",
 )
